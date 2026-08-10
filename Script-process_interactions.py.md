@@ -1,4 +1,4 @@
-* `process_interactions.py` — pipeline for filtering, cleaning, and extracting unique Subject–Relation–Object pairs from raw interaction data (GloBI), with optional classification of the source type for each record. The pipeline processes the data using DuckDB (streaming, without loading the entire dataset into memory) and performs the following steps:
+`process_interactions.py` — pipeline for filtering, cleaning, and extracting unique Subject–Relation–Object pairs from raw interaction data (GloBI), with optional classification of the source type for each record. The pipeline processes the data using DuckDB (streaming, without loading the entire dataset into memory) and performs the following steps:
 
   1. **Filtering** — removes invalid terms (e.g., `animalia`, `plantae`, `unknown`) and selects interactions between the focal taxon (default: `Formicidae`) and the taxa of interest (default: `Fungi`, `Bacteria`), either on either side of the interaction or only when the focal taxon occurs on one side (`--any-side`).
   2. **Deduplication** — removes duplicate records based on the combination of source taxon, interaction type, and target taxon.
