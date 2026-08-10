@@ -7,4 +7,5 @@
 
 **Main parameters:** `--input`/`-i`, `--output`/`-o`, `--focal-taxon`/`-a`, `--interacting-taxa`/`-m`, `--any-side`, `--output-origin` (saves the complete dataset, including source metadata, before pair extraction), `--classify-source`, `--summary-output`, `--classified-output`, `--memory-limit`, `--threads`.
 
-**Current version:** `1.6.0`.
+**Input Data**
+The pipeline uses raw ecological interaction data extracted from [GloBI](https://www.globalbioticinteractions.org/) and, during the fine-tuning stages, scientific article texts from the [BioC-PMC](https://www.ncbi.nlm.nih.gov/pmc/tools/textmining/) corpus.
