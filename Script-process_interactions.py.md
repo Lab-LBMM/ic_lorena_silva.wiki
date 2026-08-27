@@ -24,3 +24,20 @@ python3 scripts/process_interactions.py \
     --stats \
     --memory-limit "4GB" \
     --threads 4
+
+### 🎛️ Argumentos do Script
+
+| Argumento | Atalho | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `--input` | `-i` | *Obrigatório* | Caminho para o CSV bruto do GloBI de entrada. |
+| `--output` | `-o` | *Obrigatório* | Caminho do CSV de saída com os pares únicos extraídos. |
+| `--output-origin` |  | `None` | Caminho para salvar o CSV detalhado de origem e rastreabilidade. |
+| `--focal-taxon` | `-a` | `Formicidae` | Nome do táxon focal da análise. |
+| `--interacting-taxa` | `-m` | `Fungi Bacteria` | Lista de grupos biológicos em interação com o táxon focal. |
+| `--any-side` |  | `False` | Se ativado, busca o táxon focal em qualquer um dos lados. |
+| `--invalid-terms` | `-t` | `animalia plantae fungi unknown "no name"` | Termos genéricos que serão desconsiderados. |
+| `--separator` | `-s` | `" , "` | Delimitador usado para concatenar o par no CSV final. |
+| `--memory-limit` |  | `4GB` | Limite de memória RAM alocada para o DuckDB. |
+| `--threads` |  | `2` | Número de threads para processamento paralelo do DuckDB. |
+| `--stats` |  | `False` | Se ativado, gera estatísticas no console e salva gráficos em PNG. |
+| `--stats-dir` |  | `./stats` | Pasta onde os gráficos PNG gerados serão salvos. |
