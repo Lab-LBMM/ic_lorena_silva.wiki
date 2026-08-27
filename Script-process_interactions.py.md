@@ -24,6 +24,7 @@ python3 scripts/process_interactions.py \
     --stats \
     --memory-limit "4GB" \
     --threads 4
+´´´
 
 ### 🎛️ Argumentos do Script
 
