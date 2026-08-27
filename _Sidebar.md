@@ -1,6 +1,6 @@
 # Sumário
 
-**[Home](https://github.com/Lab-LBMM/ic_lorena_silva.wiki.git)**
+**[Home](https://github.com/Lab-LBMM/ic_lorena_silva/wiki)**
 
 **Scripts**
 - [process_interactions.py](Script-process_interactions.py)
