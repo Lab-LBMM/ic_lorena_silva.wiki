@@ -1,4 +1,4 @@
-# Sumário
+# Summary
 
 **[Home](https://github.com/Lab-LBMM/ic_lorena_silva/wiki)**
 
