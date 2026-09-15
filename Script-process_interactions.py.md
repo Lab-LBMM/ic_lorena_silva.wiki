@@ -36,8 +36,8 @@ python3 scripts/process_interactions.py \
 | `--output` | `-o` | *Required* | Path to the output CSV file containing unique extracted pairs. |
 | `--output-origin` |  | `None` | Path to save the detailed origin and traceability CSV. |
 | `--focal-taxon` | `-a` | `Formicidae` | Name of the focal taxon for analysis. |
-|--output	| -o	Required	Path to the output CSV file containing unique extracted pairs.
-|--output-origin |	|	None	| Path to save detailed origin and traceability CSV. |
+| `--output-pmcid-list` |`-p` |	`None` |	Path to save a TXT file with unique PMCIDs (e.g., PMC1234567).|
+| `--output-triplets` |	-t-csv` | `None` | Path to save a semicolon-delimited CSV with PMCIDs and SRO triplets.|
 | `--interacting-taxa` | `-m` | `Fungi Bacteria` | List of biological groups interacting with the focal taxon. |
 | `--any-side` |  | `False` | When enabled, searches for the focal taxon on either side. |
 | `--invalid-terms` | `-t` | `animalia plantae fungi unknown "no name"` | Generic terms to exclude. |
