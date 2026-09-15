@@ -1,24 +1,25 @@
-## 1. Interaction Processing and Cleaning (`process_interactions.py`)
+# Pipeline Documentation & Wiki
 
-`process_interactions.py` is responsible for filtering, cleaning, and structuring the raw dataset of biological interactions from GloBI.
+## 1. Interaction Processing and Cleaning (`process_interactions.py`) — **v2.3.0**
 
-It uses **DuckDB** as an in-memory processing engine, making it possible to handle large volumes of data (CSV files with millions of rows) quickly and with controlled RAM usage.
+`process_interactions.py` is responsible for filtering, cleaning, and structuring the raw dataset of biological interactions from GloBI. It uses **DuckDB** as an in-memory streaming processing engine, enabling high-performance execution on large datasets (CSV files with millions of rows) while maintaining strict RAM limits.
 
 ### Main Features
-
-* **Dynamic Taxonomic Filtering**: Filters interactions involving a focal taxon (e.g., `Formicidae`) and target interacting groups (e.g., `Fungi`, `Bacteria`).
-* **Invalid Term Removal**: Discards records containing generic or uninformative names (e.g., *animalia*, *plantae*, *unknown*).
-* **Smart Deduplication**: Groups and removes duplicate records based on the triad `(source_taxon_name, interaction_type, target_taxon_name)`.
-* **Source Traceability**: Categorizes data sources into verifiable PMC (PubMed Central) articles or sequencing records (`nuccore`).
-* **Visual Statistical Report**: Generates funnel statistics and exports `.png` distribution charts.
+* **Dynamic Taxonomic Filtering:** Filters interactions involving a focal taxon (e.g., *Formicidae*) and target interacting groups (e.g., *Fungi*, *Bacteria*).
+* **Strict Species Name Handling:** Optional filtering to discard generic/single-word taxa and prioritize binomial species names.
+* **Invalid Term Removal:** Discards records containing generic or uninformative names (e.g., *animalia*, *plantae*, *unknown*).
+* **Smart Deduplication:** Groups duplicate records using a rank-based specificity and traceability score to prioritize PMC-backed references.
+* **Source Traceability & PMC Extraction:** Categorizes sources into PMC articles or sequencing records (*nuccore*), with direct exports for unique PMCIDs (`.txt`) and PMC-SRO triplets (`.csv`).
+* **Visual Statistical Report:** Generates pipeline funnel statistics and exports PNG distribution charts.
 
 ### Basic Usage
-
 ```bash
 python3 scripts/process_interactions.py \
     --input data/raw/globi_data.csv \
     --output data/processed/unique_pairs.csv \
     --output-origin data/processed/interactions_origin.csv \
+    --output-pmcid-list data/processed/lista_pmcids.txt \
+    --output-triplets data/processed/trincas_pmc.csv \
     --focal-taxon "Formicidae" \
     --interacting-taxa Fungi Bacteria \
     --stats \
@@ -35,6 +36,8 @@ python3 scripts/process_interactions.py \
 | `--output` | `-o` | *Required* | Path to the output CSV file containing unique extracted pairs. |
 | `--output-origin` |  | `None` | Path to save the detailed origin and traceability CSV. |
 | `--focal-taxon` | `-a` | `Formicidae` | Name of the focal taxon for analysis. |
+|--output	| -o	Required	Path to the output CSV file containing unique extracted pairs.
+|--output-origin |	|	None	| Path to save detailed origin and traceability CSV. |
 | `--interacting-taxa` | `-m` | `Fungi Bacteria` | List of biological groups interacting with the focal taxon. |
 | `--any-side` |  | `False` | When enabled, searches for the focal taxon on either side. |
 | `--invalid-terms` | `-t` | `animalia plantae fungi unknown "no name"` | Generic terms to exclude. |
