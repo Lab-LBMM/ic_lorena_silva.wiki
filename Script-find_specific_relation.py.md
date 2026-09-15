@@ -1,28 +1,31 @@
-## 3. Extraction and Validation of Taxonomic Evidence (`find_specific_relation.py`)
+## 3. Extraction and Validation of Taxonomic Evidence (`find_specific_relation.py`) — **v2.0.0**
 
-`find_specific_relation.py` cross-references the downloaded article database (`literature.db`) with GloBI ecological relationships to locate the exact sentence snippet validating the biological interaction.
+`find_specific_relation.py` cross-references full-text articles stored in SQLite (`literature.db`) with Subject-Relation-Object (SRO) triplets to locate exact sentence snippets validating biological interactions and identify the specific paper section where they occur.
 
-It combines **spaCy** for syntactic sentence understanding with the **GBIF REST API** for synonym resolution and hierarchical expansion.
+It combines **spaCy** for syntactic tokenization and lemmatization with the **GBIF REST API** and manual mappings for synonym resolution and hierarchical taxonomic expansion.
 
 ### Main Features
 
-* **Syntactic Sentence Segmentation (spaCy)**: Understands grammatical structures without incorrectly splitting sentences at taxonomic abbreviations (`sp.`, `spp.`, `var.`, `et al.`, `Fig.`).
-* **Relation Lemmatization**: Unifies verb and noun variations of ecological interactions (e.g., *infects*, *infected*, *infecting*, and *infection* map to the lemma `infect`).
+* **Syntactic Sentence Segmentation (spaCy)**: Accurately segments sentences without splitting at scientific abbreviations (`sp.`, `spp.`, `var.`, `et al.`, `Fig.`).
+* **Relation Lemmatization**: Maps GloBI interaction types (e.g., *pathogenOf*, *parasiteOf*, *symbiontOf*) to expanded lemma sets (e.g., *infect*, *disease*, *isolate*, *host*, *antagonist*).
 * **Dynamic Taxonomic Expansion (GBIF)**:
-* Resolves older synonyms (e.g., recognizes that *Psilocybe coprophila* is synonymous with *Deconica coprophila*).
-* Resolves higher taxonomic ranks: if the dataset specifies the family **Ophiocordycipitaceae** or **Formicidae**, the script queries GBIF and automatically searches for child genera and species in the text.
-
-
-* **Sliding Sentence Window**: Evaluates up to 3 consecutive sentences to capture full contextual evidence within paragraphs.
-* **Result Sorting**: Exports the CSV with confirmed evidence (`found = True`) listed at the top of the file and unconfirmed records at the bottom.
+  * Resolves taxonomic synonyms and manual reclassifications (e.g., connecting *Torrubia* or *Cordyceps* to *Ophiocordyceps*).
+  * Expands higher ranks (families, orders, genera) to include child species names automatically.
+  * Handles abbreviated binomials in text (e.g., matching *C. leonardi* to *Camponotus leonardi*).
+* **Paper Section Tracking**: Parses paragraphs and headers to assign the exact paper section where the interaction is reported (*Abstract*, *Introduction*, *Materials and Methods*, *Results*, *Discussion*, or *Conclusion*).
+* **Confirmed Evidence Filtering**: Retains only confirmed relationships (`found == True`) in the final dataset to minimize noise and facilitate downstream analysis.
 
 ### Basic Usage
 
 ```bash
 python3 scripts/find_specific_relation.py \
     --database literature.db \
-    --relations_csv relations.csv \
-    --output relation_evidence.csv
+    --relations_csv trincas_pmc.csv \
+    --output validated_relations.csv \
+    --pmid_col "pmid" \
+    --subject_col "sourceTaxonName" \
+    --relation_col "interactionTypeName" \
+    --object_col "targetTaxonName"
 
 ```
 
@@ -48,5 +51,4 @@ python3 scripts/find_specific_relation.py \
 | `object` | Original object taxon name. |
 | `found` | `True` if evidence was found in the text; `False` otherwise. |
 | `relation_term_matched` | `True` if an explicit interaction term/lemma was matched alongside taxa. |
-| `distance_chars` | Additional sentence distance in the window used to connect the triad (0 = same sentence). |
 | `snippet` | Article text snippet supporting the relationship. |
